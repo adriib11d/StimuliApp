@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Stimuli Couleur Kiné</title>
+    <style>
+        html, body {
+            margin: 0;
+            height: 100%;
+            background-color: black;
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #colorBox {
+            width: 100vw;
+            height: 100vh;
+            transition: background-color 0.5s ease;
+        }
+        #controls {
+            position: fixed;
+            bottom: 10px;
+            background: rgba(0,0,0,0.6);
+            padding: 10px;
+            border-radius: 10px;
+        }
+        label, input {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div id="colorBox"></div>
+    <div id="controls">
+        <label for="interval">Intervalle (sec): </label>
+        <input type="number" id="interval" value="2" min="1" max="10" step="0.5">
+        <button onclick="start()">Démarrer</button>
+        <button onclick="stop()">Stop</button>
+    </div>
+
+    <script>
+        const colors = [
+            { name: "rouge", hex: "#FF0000" },
+            { name: "vert", hex: "#00FF00" },
+            { name: "bleu", hex: "#0000FF" },
+            { name: "jaune", hex: "#FFFF00" },
+            { name: "orange", hex: "#FFA500" },
+            { name: "violet", hex: "#800080" },
+            { name: "rose", hex: "#FFC0CB" },
+            { name: "blanc", hex: "#FFFFFF" }
+        ];
+
+        let intervalId = null;
+
+        function speak(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'fr-FR';
+            speechSynthesis.speak(utterance);
+        }
+
+        function changeColor() {
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            document.getElementById('colorBox').style.backgroundColor = color.hex;
+            speak(color.name);
+        }
+
+        function start() {
+            stop();
+            const sec = parseFloat(document.getElementById('interval').value);
+            changeColor();
+            intervalId = setInterval(changeColor, sec * 1000);
+        }
+
+        function stop() {
+            clearInterval(intervalId);
+        }
+    </script>
+</body>
+</html>
